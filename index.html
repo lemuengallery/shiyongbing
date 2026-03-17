@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蕾缪安与博士的相册</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas class="petal-layer" id="petal-layer" aria-hidden="true"></canvas>
+
+    <header class="hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Curated Collection</p>
+        <h1>蕾缪安与博士的相册</h1>
+        <p class="hero__description">
+          A gallery for Lemuen and Doctor, two spirits in one combined.
+        </p>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div id="gallery-root" class="gallery-root"></div>
+    </main>
+
+    <dialog id="lightbox" class="lightbox">
+      <div class="lightbox__panel">
+        <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close viewer">
+          Close
+        </button>
+
+        <section id="media-viewer" class="viewer">
+          <div class="lightbox__stage">
+            <div class="lightbox__nav-slot">
+              <button class="lightbox__nav" id="lightbox-prev" type="button" aria-label="Previous image">
+                &#10094;
+              </button>
+            </div>
+
+            <div class="lightbox__media">
+              <figure class="lightbox__figure">
+                <img id="lightbox-image" class="lightbox__image" alt="" />
+                <figcaption class="lightbox__caption">
+                  <div>
+                    <p id="lightbox-title" class="lightbox__title"></p>
+                    <p id="lightbox-meta" class="lightbox__meta"></p>
+                  </div>
+                  <p id="lightbox-counter" class="lightbox__counter"></p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="lightbox__nav-slot">
+              <button class="lightbox__nav" id="lightbox-next" type="button" aria-label="Next image">
+                &#10095;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="book-viewer" class="viewer book-viewer" hidden>
+          <div class="book-viewer__header">
+            <div>
+              <p class="book-viewer__eyebrow">Novel Reader</p>
+              <h2 id="book-title" class="book-viewer__title"></h2>
+              <p id="book-meta" class="book-viewer__meta"></p>
+            </div>
+          </div>
+
+          <div class="book-shell">
+            <div class="book-spread">
+              <button class="book-nav book-nav--side book-nav--prev" id="book-prev" type="button" aria-label="Previous spread">
+                &#10094;
+              </button>
+              <article id="book-page-left" class="book-page"></article>
+              <article id="book-page-right" class="book-page"></article>
+              <button class="book-nav book-nav--side book-nav--next" id="book-next" type="button" aria-label="Next spread">
+                &#10095;
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+    <div id="book-measure" class="book-measure" aria-hidden="true"></div>
+
+    <script src="./gallery-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
